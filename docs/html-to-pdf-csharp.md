@@ -11,7 +11,7 @@ macOS, in Docker and in serverless functions.
 dotnet add package PdfPecker
 ```
 
-PdfPecker works with .NET 8, 9, 10 and 11 and is free under the MIT license.
+PdfPecker works with .NET 10 and 11 and is free under the MIT license.
 
 ## Convert an HTML string to PDF
 
@@ -160,7 +160,7 @@ var options = new PdfOptions
 PDF writer, written in C#. There is nothing to install on the server besides the .NET runtime.
 
 **Does it run on Linux, in Docker and in Azure Functions or AWS Lambda?** Yes. It is pure managed code, so it runs
-wherever .NET 8 or later runs, on x64 and ARM64.
+wherever .NET 10 or later runs, on x64 and ARM64.
 
 **Does it run JavaScript?** No. PdfPecker converts the HTML and CSS you give it, which suits templates you control,
 such as invoices, reports, payslips and letters. Pages that build themselves with JavaScript need a browser-based

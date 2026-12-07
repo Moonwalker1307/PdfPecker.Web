@@ -1,8 +1,8 @@
 # PDF feature checklist
 
-What the PDF format and other PDF libraries offer, and whether PdfPecker does it. Of the 234 features below, PdfPecker supports 130, supports 37 in part and leaves out 67. Some of those are left out on purpose, such as JavaScript in PDFs and the old RC4 encryption. The list follows the PDF standard, ISO 32000-2 (PDF 2.0, which includes PDF 1.7), and the ISO profiles and RFCs built on it. The [limitations](/docs/limitations/) page has the details of what is missing in HTML and CSS.
+What the PDF format and other PDF libraries offer, and whether PdfPecker does it. Of the 236 features below, PdfPecker supports 135, supports 35 in part and leaves out 66. Some of those are left out on purpose, such as JavaScript in PDFs and the old RC4 encryption. The list follows the PDF standard, ISO 32000-2 (PDF 2.0, which includes PDF 1.7), and the ISO profiles and RFCs built on it. The [limitations](/docs/limitations/) page has the details of what is missing in HTML and CSS.
 
-## File format and structure {changed 1.25.0}
+## File format and structure {changed 1.26.0}
 
 The PDF file itself: versions, cross-reference tables, pages and their boxes.
 
@@ -10,7 +10,7 @@ The PDF file itself: versions, cross-reference tables, pages and their boxes.
 | --- | --- | --- |
 | Write PDF 1.4 and 1.7 | ✓ Yes | 1.4 for plain output, 1.7 when tagged, encrypted or PDF/A, 1.6 for PDF/X-4. |
 | Write PDF 2.0 | ✓ Yes | Used for PDF/A-4 and PDF/UA-2 output. |
-| Compressed object streams and xref streams | ✓ Yes | `PdfCompactor` packs objects into them; `HtmlToPdf` writes a classic xref table. |
+| Compressed object streams and xref streams | ✓ Yes | `PdfCompactor` packs objects into them; `HtmlToPdf` puts the structure tree of tagged PDFs in them and writes a classic xref table otherwise. |
 | Incremental updates | ✓ Yes | Signing and long-term validation append to the file, so earlier signatures stay valid. |
 | Linearization (Fast Web View) | ✓ Yes | `PdfOptions.Linearize` for new documents, `PdfLinearizer` for existing ones; encrypted, PDF/A and PDF/UA output too. |
 | Open damaged files | ✓ Yes | Rebuilds a broken cross-reference table from the object headers. |
@@ -50,7 +50,7 @@ Ways to produce a new PDF.
 | Content rendered by JavaScript | ✕ No | By design: no scripts run. Render the HTML on the server first. |
 | Low-level drawing API | ✕ No | There is no canvas-style API to draw paths and text at coordinates; content comes from HTML, Markdown, images or the fluent API. |
 
-## Text and fonts {changed 1.25.0}
+## Text and fonts {changed 1.26.0}
 
 How text is stored, so it looks right and stays searchable.
 
@@ -72,8 +72,9 @@ How text is stored, so it looks right and stays searchable.
 | Type 3 fonts | ✓ Yes | Written for colour glyphs. |
 | Composite (Type 0) fonts with CIDFonts | ✓ Yes | Identity-H encoding. |
 | Embedded CMaps and /UseCMap | ✓ Yes |  |
+| Predefined CJK CMaps | ✓ Yes | Every predefined CMap of ISO 32000-2 (such as `90ms-RKSJ-H`, `UniJIS-UCS2-H`, `GBK-EUC-H`), read with Adobe's files when rendering and extracting text. |
 
-## Graphics, images and colour {changed 1.25.0}
+## Graphics, images and colour {changed 1.26.0}
 
 What can be drawn on a page.
 
@@ -103,7 +104,7 @@ What can be drawn on a page.
 | Indexed colour | ½ Partly | Read, not written. Palette PNGs are stored as RGB. |
 | Functions: sampled, exponential, stitching, PostScript calculator | ½ Partly | Exponential and stitching functions are written for gradients; all four types are read. |
 | Knockout groups | ✕ No | Rare outside print production. |
-| Image soft masks with /Matte (pre-multiplied colour) | ✕ No |  |
+| Image soft masks with /Matte (pre-multiplied colour) | ✓ Yes | Un-blended in the image's own colour space when rendering. |
 | Inline images (BI ... EI) | ½ Partly | Read, not written. |
 | Stencil and colour-key masks | ½ Partly | Read, not written. |
 | Alternate images | ✕ No |  |
@@ -330,7 +331,7 @@ Changing files you already have.
 | N-up and imposition | ✕ No |  |
 | Convert an existing PDF to PDF/A | ✓ Yes | `PdfToPdfA`: PDF/A-2b, 2u, 3b or 3u from any PDF, with what it changed and what it could not fix. |
 
-## Reading, rendering and conversion {changed 1.24.0}
+## Reading, rendering and conversion {changed 1.26.0}
 
 Getting things out of existing PDFs.
 
@@ -340,12 +341,13 @@ Getting things out of existing PDFs.
 | Read barcodes | ✓ Yes | `PdfBarcodes.Find` reads QR, Data Matrix, Code 128 and EAN-13 codes on pages, and `Barcode.Read` in images, with EPC and Swiss QR-bill payments parsed. |
 | All PDF image filters | ✓ Yes | Flate, LZW, RunLength, ASCII85, ASCIIHex, DCT, JPEG 2000, JBIG2 and CCITT. |
 | All font types | ✓ Yes | Type 1, CFF, TrueType, Type 3 and CID fonts. |
-| Fonts that are not embedded | ½ Partly | Standard fonts are substituted; CJK fonts and predefined CJK CMaps are not. |
+| Fonts that are not embedded | ✓ Yes | Standard fonts are substituted; characters they lack, such as CJK, are drawn with the fonts you pass in `ImageOptions.Fonts`. |
 | All seven shading types | ✓ Yes | Function, axial, radial and the four mesh types. |
 | Colour spaces | ✓ Yes | Device, Cal, Lab, ICC-based, Indexed, Separation, DeviceN and Pattern. |
-| ICC colour management | ½ Partly | ICC-based colours use their device equivalents; profiles are not applied. |
+| ICC colour management | ✓ Yes | Profiles are applied when rendering, so CMYK press profiles and RGB profiles such as Adobe RGB show their colours. |
 | Transparency groups, blend modes, soft masks | ✓ Yes |  |
 | Annotation appearances | ✓ Yes | Can be switched off. |
+| Form fields the viewer draws | ✓ Yes | Fields of a form with `/NeedAppearances`, or without an appearance, show their values when rendering and in extracted text, as in Chrome and Acrobat. |
 | Text extraction with positions | ✓ Yes | Pages, lines and words with coordinates, font and size. |
 | Reading order | ✓ Yes | Text extraction, PDF to Markdown and structured PDF to HTML follow a tagged PDF's structure tree, and read columns, boxes, right-to-left columns and vertical CJK text in order from the layout. |
 | OCR | ✕ No | Text in scans and outlines cannot be extracted. |

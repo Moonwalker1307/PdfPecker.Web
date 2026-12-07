@@ -6,16 +6,16 @@ not listed in [What is supported](/docs/html-and-css/) should be assumed missing
 marks every CSS property one by one. The [PDF feature checklist](/docs/pdf-features/)
 marks every PDF feature as supported, partly supported or missing.
 
-## By design
+## By design {changed 1.26.0}
 
 - No JavaScript. Scripts are never run, so content must be in the HTML before conversion (render it server-side first).
 - No network access: `http:`/`https:` stylesheets and images are not downloaded. Supply them through your
   `ResourceResolver`, as files under `BaseDirectory`, or as `data:` URIs.
-- `<canvas>`, `<iframe>`, `<video>` and `<audio>` are not drawn, `<object>` and `<embed>` show only pictures, and file,
-  range, colour and image inputs are not drawn. Form fields have no JavaScript (no calculations, formats or submit actions), and a field inside a
+- `<canvas>` and `<audio>` are not drawn, an `<iframe>` shows only its `srcdoc` (its `src` is not fetched), a `<video>`
+  only its poster, `<object>` and `<embed>` show only pictures, and file and image inputs are not drawn. Form fields have no JavaScript (no calculations, formats or submit actions), and a field inside a
   transformed box, a running header or footer, or a `position: fixed` box is drawn but not fillable.
 
-## Text and fonts {changed 1.25.0}
+## Text and fonts {changed 1.26.0}
 
 - Without registered fonts or `EmbedStandardFonts`, text uses the standard PDF fonts, so characters are limited to
   the Windows-1252 set (Western European languages) plus what the [built-in fallback fonts](/docs/fonts/#missing-fonts-and-characters)
@@ -38,10 +38,9 @@ marks every PDF feature as supported, partly supported or missing.
 - Automatic hyphenation (`hyphens: auto`) has [built-in patterns](/docs/languages/#hyphenation) for English, Danish,
   German, Dutch, Norwegian, Swedish, Spanish, French, Italian, Portuguese and Polish; other languages need their
   patterns in `PdfOptions.Hyphenation`.
-- SVG `<text>` uses only the first value of position lists; in a text chunk with right-to-left
-  text, `dx` on its `tspan`s is ignored.
+- In an SVG text chunk with right-to-left text, `dx` on its `tspan`s is ignored.
 
-## CSS {changed 1.25.0}
+## CSS {changed 1.26.0}
 
 - Container queries: no `scroll-state()` queries, `style()` works only on custom properties, and style containment
   (counter scoping) and the `contain` property are not implemented. A document with container queries takes about two
@@ -68,14 +67,19 @@ marks every PDF feature as supported, partly supported or missing.
 - [Percentage heights](/docs/html-and-css/#percentage-heights) still count as `auto` against a table row's height on
   its own, and in footnotes and running headers and footers. When pages differ in size, a box resolves its percentage height against the page it
   starts on and keeps that height if it breaks onto a page of another height (Chrome recomputes it there).
+- [Anchor positioning](/docs/html-and-css/#anchor-positioning): named `@position-try` rules, `position-try-order`,
+  `position-visibility` and `anchor-scope` are not applied.
 - `background-attachment: fixed` places images against the paper, as Chrome prints them, but gradients still move with
   their box.
 - Not supported: `contain`, `content-visibility`, `cross-fade()`, `element()` outside page-margin boxes, `paint()`,
-  `env()`, `anchor()`, `::selection` and `:nth-col()`. In `@page` margins and media queries, `ex`, `ch` and the other
+  `env()`, `random()`, `ray()`, `::selection` and `:nth-col()`. In `@page` margins and media queries, `ex`, `ch` and the other
   font units use the initial 16 px font.
 - [3D transforms](/docs/html-and-css/#3d-transforms) are drawn flat, since a PDF page has only flat transforms: a box with
   a perspective stays a rectangle or parallelogram where Chrome draws a trapezoid, only the parent's `perspective`
   counts, and nested `preserve-3d` scenes, such as a cube, do not come out the way a screen shows them.
+- [MathML](/docs/html-and-css/#mathml): formulas are set in the text font, which has no larger glyph variants, so
+  fences, radicals, arrows and braces stretch as drawn paths, and large operators are scaled. Without a math font,
+  letters fall back as they do in Chrome.
 - [`backdrop-filter`](/docs/html-and-css/#masks-and-backdrop-filter) draws what is behind the box as a 144 dpi image, up to
   64 per document. A mask with more than 16 layers is ignored, and `mask-clip: no-clip`, `stroke-box` and `view-box`
   act as `border-box`.
@@ -90,25 +94,21 @@ marks every PDF feature as supported, partly supported or missing.
   is otherwise laid out in standards mode; Chrome's quirks mode also, among other things, ignores the first paragraph's top margin in the
   body.
 
-## Backgrounds and transparency {changed 1.24.0}
+## Backgrounds and transparency {changed 1.26.0}
 
 - Inline boxes nested more than 16 deep are not decorated, and one layout paints at most 50,000 inline box fragments
   with a shared budget for their layers, shadows and outlines; past it, fragments show only their background colour.
-- A translucent box shadow without blur is blended onto white rather than truly see-through. Blurs are drawn as
-  bands, so very wide blurs may show faint steps when zoomed in.
+- Blurs are drawn as bands, so very wide blurs may show faint steps when zoomed in.
 
-## Layout {changed 1.24.0}
+## Layout {changed 1.26.0}
 
 - [Subgrid](/docs/html-and-css/#subgrid): percentage gaps, margins and padding on a subgrid resolve against the parent
   grid's width rather than the subgrid's area; subgrid items are not baseline-aligned with the parent's items; and only
   the horizontal `writing-mode` is supported.
-- [Multi-column](/docs/html-and-css/#multi-column-layout): `column-span: all` works only on direct children of the
-  multi-column box, and multi-column boxes nested more than two levels deep keep their children whole instead of
-  splitting them. Footnotes inside columns are placed at their call and do not reserve space at the bottom of the
-  column, orphans and widows are not applied to lines beside floats, and content that overflows a fixed-height
+- [Multi-column](/docs/html-and-css/#multi-column-layout): multi-column boxes nested more than two levels deep keep
+  their children whole instead of splitting them, orphans and widows are not applied to lines beside floats, and content that overflows a fixed-height
   multi-column box with `overflow: hidden` is clipped from view but stays in the PDF's text.
 - Overflow: a positioned child with a `z-index` inside a clipping box stays stacked within that box.
-- A table row with a cell that spans rows moves to the next page whole rather than breaking inside, as other rows do.
 
 ## Images and SVG {changed 1.24.0}
 
@@ -141,11 +141,11 @@ marks every PDF feature as supported, partly supported or missing.
   page. Revocation is checked only when `RevocationMode` asks the platform to, not from the OCSP
   responses and CRLs stored in the PDF.
 
-## Markdown and the PDF renderer {changed 1.14.1}
+## Markdown and the PDF renderer {changed 1.26.0}
 
 - Markdown: no math. Definition list terms are one line each (no several terms for one definition), and `~` does not
   start a definition. A footnote's text cannot hold another page-bottom footnote: a reference inside a footnote links to
   its note, and a note that only other notes reference is listed after the text.
-- `PdfRenderer` (PDF to image): no predefined CJK CMaps or non-embedded CJK fonts, and ICC profiles are not applied
-  (ICC-based colours use their device equivalents). WebP output is lossless only (no lossy VP8), and JPEG output is
+- `PdfRenderer` (PDF to image): characters of fonts that are not embedded and that the built-in faces lack, such as
+  CJK, need fonts in [`ImageOptions.Fonts`](/docs/pdf-to-image/#fonts-that-are-not-embedded). WebP output is lossless only (no lossy VP8), and JPEG output is
   baseline only (no progressive or arithmetic coding).
