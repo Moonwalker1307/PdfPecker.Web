@@ -18,6 +18,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # The site targets and runs on .NET 10, so a new SDK major gains nothing; it moves with the target framework.
+    ignore:
+      - dependency-name: "dotnet/*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /
     schedule:
