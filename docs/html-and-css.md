@@ -4,7 +4,7 @@ PdfPecker lays out HTML and CSS the way Chrome prints it. Anything not listed he
 known gaps are listed under [Limitations](/docs/limitations/), and [CSS support](/docs/css-support/) marks every CSS
 property, selector and unit as supported or not.
 
-## HTML {changed 1.22.0}
+## HTML {changed 1.26.0}
 
 The common document elements: headings, paragraphs, `div`/`section`-style blocks, `span`, `a` (external links
 and `#id` links inside the document), `b`/`strong`, `i`/`em`, `u`, `s`, `sub`, `sup`, `small`, `big`, `mark`, `code`,
@@ -12,7 +12,9 @@ and `#id` links inside the document), `b`/`strong`, `i`/`em`, `u`, `s`, `sub`, `
 `tbody`, `tfoot`, `caption`, `colspan`, `rowspan`, `col width`), `img` (with `srcset` and `sizes`), `<picture>` and
 `<source>`, pictures in `<embed>` and `<object>` (see [Images](#images)), inline `<svg>`, `<details>` and `<summary>`
 (with the disclosure triangle; a closed `details` shows only its summary), and `<progress>` and `<meter>` drawn as
-Chrome draws them (meter colours from `low`, `high` and `optimum`). Legacy attributes work as in browsers: `align`,
+Chrome draws them (meter colours from `low`, `high` and `optimum`; a `progress` without a value shows Chrome's short
+indeterminate bar), [form controls](#form-controls) as Chrome prints them, `<iframe srcdoc>` and `<video poster>` (see
+[Frames and video](#frames-and-video)), and `<math>` formulas (see [MathML](#mathml)). Legacy attributes work as in browsers: `align`,
 `valign`, `bgcolor`, `width`, `height`, `border`, `cellpadding`, `cellspacing`, `<font>`, `<center>`, `img align=left|right`
 (a float, with `hspace` and `vspace`), `table bordercolor` and `rules`, and `align=center` on a `div` or cell, which
 centres a nested table as e-mail templates expect, `<br clear=all>` (and `left`, `right`, `both`), which starts the
@@ -71,7 +73,7 @@ Chrome draws them, and sides of different colours meeting in mitred corners; als
 | Backgrounds | `background-color`, `background-image` and `background` with `url()` images (PNG, JPEG, GIF, WebP, BMP, TIFF, and SVG files drawn as vectors; an SVG file without a `viewBox` stretches to `background-size`, as in Chrome) and `image-set()` (Chrome's print choice: the first option of 1x or more by resolution, drawn at its pixel size over that resolution), `linear-gradient()`, `radial-gradient()`, `conic-gradient()` (pie charts and colour wheels, drawn as smooth PDF shadings) and their `repeating-` forms (several layers allowed; colour interpolation methods such as `in oklch`, `in oklab` and `in hsl longer hue`, as Tailwind 4 writes them, also work); `background-repeat` (incl. `space`, `round`), `background-position` (incl. edge offsets like `right 10px bottom 5px`), `background-size` (`cover`, `contain`, lengths), `background-origin`, `background-clip` (incl. `text`, also as `-webkit-background-clip`), `background-blend-mode`, and `background-attachment: fixed`, which places an image against the paper, the same on every page, and shows it where the box is, as Chrome prints it (gradients move with their box). Inline elements such as `<span>`, `<mark>` and `<code>` get the same backgrounds, borders and outer and inset shadows as blocks, including images, gradients, `border-radius` and clipping to text; `box-decoration-break: slice | clone` (also `-webkit-box-decoration-break`) decides whether a background and border split over several lines is laid out as one box or repeated on each line, as in Chrome. Repeated images are written once as PDF tiling patterns. `url()` in a linked stylesheet is relative to the stylesheet and follows the same file access rules as `<img>`. As in Chrome's print output, the background of `<html>`, or else of `<body>`, fills every page area (images and gradients too, positioned against the root box and continuing from page to page); `@page { background: <colour> }` also colours the page margins. `opacity` on SVG |
 | Flexbox | `flex-direction`, `flex-wrap`, `flex-flow`, `flex`, `flex-grow`/`-shrink`/`-basis`, `order`, `justify-content`, `align-items`, `align-self`, `align-content`, `gap`, `margin: auto`. The first and last child's margins stay inside a flex item. A wrapping column flex box of fixed height starts a new column when one is full, `min-width: 0` lets a flex item shrink below its longest word, and an item taller than its fixed-height row (a Bootstrap progress bar) stays in place, as in Chrome. Images stretch like other flex items (`align-items: normal` or `stretch`), and an item stretched to its row is laid out at that height, so an absolutely positioned child with `bottom` sits at its bottom edge. Charts.css charts draw as in Chrome |
 | Grid | the `grid` shorthand (template forms and `auto-flow`), `grid-auto-flow: dense` packing, `grid-template-columns`/`-rows` (lengths, `%`, `fr`, `auto`, `min-content`, `max-content`, `minmax()`, `fit-content()` capped at its length, `repeat()` incl. `auto-fill`/`auto-fit`), `grid-auto-rows`/`-columns`, `grid-auto-flow`, `grid-template-areas`, `grid-template`, named lines (`[name]`), `grid-column`/`-row` (line numbers, names and `span`), `grid-area` (incl. area names), `subgrid` in `grid-template-columns`/`-rows` (see [Subgrid](#subgrid)), `gap`, `justify-items`/`-self`, `align-items`/`-self`, `justify-content`, `align-content`, `place-*` (an image in a grid stretches with an explicit `stretch`) |
-| Columns | `column-count`, `column-width`, `columns`, `column-gap`, `column-rule` (all border styles), `column-span: all`, `column-fill`, `break-before`/`-after: column`, `break-inside: avoid-column` (see [Multi-column layout](#multi-column-layout)) |
+| Columns | `column-count`, `column-width`, `columns`, `column-gap`, `column-rule` (all border styles), `column-span: all`, `column-height` and `column-wrap`, `column-fill`, `break-before`/`-after: column`, `break-inside: avoid-column` (see [Multi-column layout](#multi-column-layout)) |
 | Variables | custom properties (`--name: value`) and `var(--name, fallback)`, anywhere including shorthands; a declaration whose `var()` cannot be substituted unsets its property, as in Chrome. `if()` picks a value by `media()`, `supports()` or `style()` conditions, such as `width: if(media(width < 500px): 100%; else: 50%)` |
 | Math functions | `calc()`, `min()`, `max()`, `clamp()`, `round()`, `mod()`, `rem()`, `abs()`, `sign()`, `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()`, `pow()`, `sqrt()`, `hypot()`, `log()` and `exp()`, and `sibling-index()` and `sibling-count()` (an element's place among its siblings, for staggered colours and sizes), for lengths, numbers and angles, nested in any combination and mixing units (`calc(100% - 2em)`, `min(100%, 600px)`, `clamp(1rem, 2.5vw, 2rem)`), with `var()` inside them. Percentages resolve against the property's own reference (the containing block's width for `width` and margins, the parent's font size for `font-size`), so they work in widths, heights, margins, padding, flex bases, grid tracks, gaps, positions, translations, font sizes and borders |
 | Positioning | `float` and `clear` (with text wrapping round [float shapes](#float-shapes); an empty clearfix `div` moves what follows below the floats and makes its container grow round them); `position` (`relative`, `absolute`, `fixed`; `sticky` is drawn as `relative`, as in Chrome's print output) with `top`, `right`, `bottom` and `left`, `inset`, and the logical `inset-inline` and `inset-block` with their `-start`/`-end` longhands (the inline side follows `dir` and `direction`); `z-index`. An absolutely positioned child of a flex or grid container takes no room in its rows or columns and is placed by its offsets, and a `position: relative` table cell is the containing block of its positioned content, so corner ribbons and badges on cards and cells land where Chrome puts them. An absolutely positioned box inside a `position: relative` inline element (a tooltip under a word, a badge on its corner) is placed against that inline element, and a `position: fixed` box is painted by its `z-index` among the page's content, both as in Chrome |
@@ -112,14 +114,25 @@ Rows paginate as the parent grid's rows do.
 .plan { display: grid; grid-row: span 3; grid-template-rows: subgrid }   /* title, features and price line up */
 ```
 
-## Multi-column layout {changed 1.11.0}
+## Multi-column layout {changed 1.26.0}
 
 `column-count`, `column-width` and `columns` lay content out the way Chrome does. Paragraphs, lists, tables and other
 boxes continue from one column into the next, every column on every page is filled, and the last row of columns is
 balanced (`column-fill: balance`) or filled in turn (`column-fill: auto`). `column-span: all`, `column-gap`,
 `column-rule`, `break-before`/`break-after: column`, `break-inside: avoid` and `avoid-column`, orphans and widows,
 repeated table headers and right-to-left columns work as in Chrome, which also ignores `break-before: page` inside
-columns.
+columns. A `column-span: all` heading may sit inside a `section` or `div` of the columns: the blocks around it are split,
+as in Chrome, and each part keeps its share of borders, padding and margins. Footnotes called in the columns make the
+columns end above the footnote area.
+
+`column-height` and `column-wrap` (Multi-column Level 2, as in Chrome 145 and later) set rows of columns down the
+page: `column-height: 100px` makes every row 100px tall, and columns that don't fit continue in a new row below it,
+`row-gap` apart. A row that doesn't fit on the rest of a page starts on the next page whole. `columns: 3 / 100px` sets
+both at once.
+
+```css
+.cards { columns: 3 / 220px; row-gap: 16px }   /* three columns per row, rows 220px tall */
+```
 
 ## Percentage heights {changed 1.25.0}
 
@@ -233,10 +246,10 @@ See [Limitations](/docs/limitations/#text-and-fonts) for what is not done yet.
 <th style="writing-mode: sideways-lr">Quarter 1</th>   <!-- reads from bottom to top -->
 ```
 
-## Float shapes {new 1.17.0}
+## Float shapes {changed 1.26.0}
 
 `shape-outside` makes the text beside a float wrap round a shape instead of the float's rectangle, as in Chrome:
-`circle()`, `ellipse()`, `inset()` (with `round` corners), `polygon()` and `path()`, optionally with a reference box
+`circle()`, `ellipse()`, `inset()` (with `round` corners), `polygon()`, `path()` and `shape()`, optionally with a reference box
 (`margin-box`, the default, `border-box`, `padding-box`, `content-box`); a box keyword on its own follows the float's
 `border-radius`. Images (PNG, JPEG, GIF, WebP) and gradients work too: pixels more opaque than
 `shape-image-threshold` (0 to 1, default 0) count as the shape, so text follows the outline of a cut-out photo.
@@ -258,13 +271,15 @@ it like a float, and padding, borders, backgrounds and colours on the letter app
 article > p:first-of-type::first-letter { initial-letter: 3; color: #8b1e3f; margin-right: 6px }
 ```
 
-## Masks and backdrop-filter {new 1.17.0}
+## Masks and backdrop-filter {changed 1.26.0}
 
 `mask-image`, `mask-size`, `mask-position`, `mask-repeat`, `mask-origin`, `mask-clip`, `mask-mode`, `mask-composite`
 and the `mask` shorthand work on HTML elements, and so do the `-webkit-mask` spellings. Mask layers take the same
 images as backgrounds (gradients, PNG, JPEG, WebP, GIF, SVG files and `data:` URIs) and are sized and tiled the same
 way; `url(#id)` points at an SVG `<mask>` in the document. A mask is a PDF soft mask, so masked text stays text:
 selectable, searchable and tagged. If no mask layer loads, the element is drawn unmasked, as in Chrome.
+`mask-border` and its longhands (and Chrome's `-webkit-mask-box-image`) mask the element with a nine-slice image
+round its border edge, with `stretch`, `round`, `repeat` and `space`, slices with `fill`, widths and outsets.
 
 `backdrop-filter` (and `-webkit-backdrop-filter`) takes every filter function. What is behind the box is rendered at
 144 dpi, filtered and drawn under the box, clipped to its border box and rounded corners; the box's own content stays
@@ -388,6 +403,72 @@ most two levels deep.
 <div style="width: 80mm; height: 25mm; -pdfpecker-scale-to-fit: shrink">Dr. Maximiliane Alexandra von Rosenberg-Hohenstein</div>
 ```
 
+## MathML {new 1.26.0}
+
+`<math>` formulas are laid out as MathML Core lays them out, as in Chrome: fractions (`mfrac`, with `linethickness`)
+with the bar on the math axis, sub- and superscripts (`msub`, `msup`, `msubsup`, `mmultiscripts` with pre-scripts),
+roots (`msqrt`, `mroot`), limits and accents (`munder`, `mover`, `munderover`; movable limits become scripts in inline
+formulas), tables (`mtable`, `mtr`, `mtd`, `columnalign`), and `mspace`, `mpadded`, `mphantom`, `mstyle`,
+`semantics`, `maction` and `merror`. Operator spacing comes from MathML's operator dictionary, scripts shrink by level,
+a single-letter `mi` is italic, and `mathcolor`, `mathbackground`, `mathsize` and `mathvariant` work.
+`<math display="block">` is centred on its own line; inline math shares the baseline of the text round it. Fences,
+radicals, arrows and braces stretch to their content. In a tagged PDF a formula is a `Formula` element, with
+`alttext` as its alternative text.
+
+```html
+<p>The roots are <math><mi>x</mi><mo>=</mo><mfrac><mrow><mo>-</mo><mi>b</mi><mo>±</mo>
+  <msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>-</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow>
+  <mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>.</p>
+```
+
+## Anchor positioning {new 1.26.0}
+
+CSS Anchor Positioning places a positioned box next to another element, as Chrome does, for callouts, labels and
+notes beside a figure. `anchor-name` names an anchor (blocks, flex and grid items, tables and cells, images, inline
+blocks, and inline elements over several lines), `position-anchor` picks it, `anchor()` places an inset against one
+of its sides (also inside `calc()`, with a fallback), and `anchor-size()` takes its width or height. `position-area`
+puts the box in a cell of a 3×3 grid round the anchor, `anchor-center` centres it on the anchor, and
+`position-try-fallbacks` (`flip-block`, `flip-inline` or other areas) tries other places when the box overflows.
+
+```css
+.figure { anchor-name: --chart }
+.note { position: absolute; position-anchor: --chart; position-area: right span-bottom; margin-left: 8px;
+        position-try-fallbacks: flip-inline }
+```
+
+## Custom functions {new 1.26.0}
+
+`@function` rules (CSS Functions and Mixins, in Chrome since 139) define functions with parameters, defaults and local
+variables, called like `var()`:
+
+```css
+@function --space(--n: 1) { result: calc(var(--n) * 4px); }
+@function --tint(--c, --pct: 30%) { result: color-mix(in srgb, var(--c) var(--pct), white); }
+.card { padding: --space(2) --space(6); background: --tint(var(--brand)); }
+```
+
+`progress(value, start, end)` gives where a value lies between two others, from 0 to 1; `calc-size()` calculates
+with `auto`, `min-content`, `max-content` or `fit-content` (`width: calc-size(fit-content, size + 2em)`); and a
+length divided by a length is a number (`calc(1in / 1px)` is 96). Infinite lengths, such as Tailwind 4's
+`calc(infinity * 1px)` radius, clamp to Chrome's largest length instead of dropping the declaration.
+
+## Form controls {new 1.26.0}
+
+Form controls print as Chrome prints them. Date, time, datetime-local, month and week inputs show the value in
+Chrome's en-US format (`11/14/2026`, `01:45 PM`, `Week 46, 2026`) in a monospace font with a calendar or clock icon,
+or the format's pattern (`mm/dd/yyyy`) when empty. A range input is Chrome's blue track and round thumb at its value,
+and a colour input a grey well with a swatch. A `select` or `button` with `display: block` keeps the width of its
+content. `field-sizing: content` sizes text fields, textareas and drop-downs by their value instead of their `size`,
+`cols` or `rows`. Text, date and select controls become [fillable fields](/docs/forms/); sliders and colour wells are
+drawn only, since a PDF has no such field.
+
+## Frames and video {new 1.26.0}
+
+An `<iframe>` is a 300×150 px box (or its `width` and `height`) with Chrome's inset border, showing its `srcdoc`
+document with that document's own styles, clipped to the frame. A frame's `src` is never fetched, since conversion
+never goes online, and web fonts inside a `srcdoc` are not loaded. A `<video>` shows its `poster`, fitted with
+`object-fit: contain`, or a black box without one; its fallback content is not shown.
+
 ## Pagination {changed 1.25.0}
 
 Lines and images are never cut in half at a page boundary; table header rows repeat at the top and `<tfoot>` rows at
@@ -434,10 +515,10 @@ collapsed.
 .no-bookmark { bookmark-level: none }
 ```
 
-## SVG {changed 1.23.0}
+## SVG {changed 1.26.0}
 
 Inline `<svg>` and SVG files (in `<img>` and as `url()` backgrounds, including `data:image/svg+xml` URIs) with `path` (all commands, arcs included), `rect` (incl. rounded), `circle`, `ellipse`, `line`,
-`polyline`, `polygon`, `text` and `tspan` (`x`, `y`, `dx`, `dy`, `text-anchor`, `dominant-baseline`, `direction`,
+`polyline`, `polygon`, `text` and `tspan` (`x`, `y`, `dx`, `dy` and `rotate`, as lists that place each character, `text-anchor`, `dominant-baseline`, `direction`,
 registered fonts and right-to-left text), `textPath` (text along a path, with `startOffset` and the path's `pathLength`, as in Chrome),
 `g`, `use` (also of a `symbol`, gradient or clip path defined in another inline SVG on the page, with the symbol's `viewBox` fitted into the `use` size), nested `svg`, `image` (raster images and SVG files, with `preserveAspectRatio`; inside an SVG file only
 `data:` URIs load, as in browsers), `viewBox`, `preserveAspectRatio` and `transform`, drawn as vector paths. Percentages in coordinates and sizes resolve against the viewport, as in Bootstrap's

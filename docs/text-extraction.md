@@ -50,14 +50,16 @@ the work, and inputs are handled as untrusted, as with [merging](/docs/merging/)
 Text drawn only as outlines or images has no characters to extract; a scanned page needs OCR first. See
 [Limitations](/docs/limitations/#reading-and-changing-existing-pdfs).
 
-## Reading order {new 1.24.0}
+## Reading order {changed 1.26.0}
 
 A tagged PDF (PDF/UA, or any PDF with a structure tree) is read in the order of its tags. Other pages are read from
 their layout: columns, boxes and text set side by side come one after the other instead of across the page line by
 line, also when the columns are of unequal length, when a column starts higher than the first, and when a paragraph
 runs on from the foot of one column to the top of the next. Right-to-left columns are read from the right, pages
 turned with `/Rotate` as their text runs, Chinese and Japanese vertical writing down its columns, and the lines of a
-skewed scan's text layer in order. Table rows still make one line each, and a letter's date and signature stay in
+skewed scan's text layer in order. Newspaper and journal columns are read one after the other too, also when their
+lines sit on one baseline grid, when the gutter is narrow, and when a running head or page number sits beside them.
+Table rows still make one line each, and a letter's date and signature stay in
 their place.
 
 ```csharp
@@ -70,6 +72,13 @@ string text = PdfText.Extract(pdfBytes, options);
 structured [PDF to HTML](/docs/pdf-to-html/) their order, so the three read a page alike. Numbers in Hebrew and Arabic
 lines keep their separators and signs (1,234.56 rather than 56.234,1), and Thai, Indic and Arabic text in PDFs from
 PdfPecker extracts as the letters written.
+
+## Arabic and Hebrew presentation forms {new 1.26.0}
+
+Fonts made for systems without shaping map every contextual glyph to its Unicode presentation form (U+FB1D to U+FDFF
+and U+FE70 to U+FEFC), so their text would come out as `ﺛﻘﺎﻓﺔ` rather than `ثقافة` and a search for the plain letters
+would not find it. Text extraction, PDF to Markdown and structured PDF to HTML give the plain letters, with lam-alef
+ligatures as lam and alef. `PdfTextOptions.FoldPresentationForms = false` keeps the characters as the PDF has them.
 
 ## Images {new 1.20.0}
 

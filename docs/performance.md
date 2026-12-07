@@ -14,7 +14,7 @@ budget, as .NET would otherwise size it from the CPU cache.
 
 | Converter | Engine | To deploy | First PDF | Invoice, 1 page | Feature tour, 5 pages | Report, 30 pages | Parallel | Peak memory |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **PdfPecker** | own, managed | 6.3 MB DLL | 0.40 s | **0.92 ms** | **2.9 ms** | **33 ms** | **1,132 docs/s** | **92 MB** |
+| **PdfPecker** | own, managed | 7.1 MB DLL | 0.40 s | **0.92 ms** | **2.9 ms** | **33 ms** | **1,132 docs/s** | **92 MB** |
 | HtmlRenderer.PdfSharp 1.6.1 | own, managed (CSS 2) | 5.0 MB of DLLs | 0.54 s | 4.9 ms | 16 ms | 360 ms | 114 docs/s | 255 MB |
 | iText pdfHTML 6.3.4 | own, managed | 11 MB of DLLs | 1.18 s | 24 ms | 132 ms | 2.2 s | 15 docs/s | 707 MB |
 | wkhtmltopdf 0.12.6 | Qt WebKit, native | about 90 MB with Qt | 0.33 s | 282 ms | 309 ms | 600 ms | 12 docs/s | 165 MB |
@@ -84,6 +84,18 @@ dotnet publish -c Release -r linux-x64 -p:PublishReadyToRun=true
 In a measured app this took the first PDF from about 345 ms to about 130 ms, while the published PdfPecker.dll grows
 from about 5 MB to about 10 MB, since it holds native code for one platform next to the IL. Later conversions run at
 the same speed either way. Native AOT, which PdfPecker supports too, removes the JIT entirely.
+
+Conversions on many threads at once are limited by the garbage collector, since each allocates a few hundred kilobytes
+to a few megabytes. ASP.NET Core apps use the server collector already; a console app or worker service gets the
+workstation collector unless its project file says otherwise:
+
+```xml
+<PropertyGroup>
+  <ServerGarbageCollection>true</ServerGarbageCollection>
+</PropertyGroup>
+```
+
+On an 18-core machine that gave nine times the documents per second.
 
 Rendering PDF pages to images, same machine, one core per page (`PdfRenderer`, first render of each page of a freshly
 opened document, so fonts and images are decoded too):

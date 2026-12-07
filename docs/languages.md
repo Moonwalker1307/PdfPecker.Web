@@ -105,12 +105,15 @@ next to punctuation, spaces and fullwidth forms and at the start of a line, and 
 :lang(ja), :lang(zh) { text-autospace: normal; }
 ```
 
-## Ruby annotations {new 1.25.0}
+## Ruby annotations {changed 1.26.0}
 
 `<ruby>`, `<rt>` and `<rp>` set furigana and other annotations over their base text, as Chrome does: the annotation
 at half the font size, centred over the base and spread round it when the two differ in width, over the kana beside it
 when it is wider, and in the line's leading where it fits, so lines with a normal line height do not move apart. The
-parentheses in `<rp>`, for readers without ruby, are not drawn.
+parentheses in `<rp>`, for readers without ruby, are not drawn. `ruby-position: under` puts annotations below their
+base (on the left in vertical text), `ruby-align` places the narrower of base and annotation (`start`, `center`,
+`space-between` or the default `space-around`), and an `rt` straight after another annotates an empty base, as in
+Chrome.
 
 ```html
 <p lang="ja"><ruby>漢字<rp>(</rp><rt>かんじ</rt><rp>)</rp></ruby>を読む</p>

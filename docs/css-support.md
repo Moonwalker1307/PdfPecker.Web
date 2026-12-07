@@ -1,6 +1,6 @@
-# CSS support {changed 1.25.0}
+# CSS support {changed 1.26.0}
 
-Every standard CSS property, at-rule, selector and value type, and whether PdfPecker draws it. Of the 602 properties below, PdfPecker supports 414, supports 13 in part and leaves out 64. Another 111 are for scrolling, animation and interaction, which have no effect on a printed page, so PdfPecker ignores them on purpose. [HTML and CSS support](/docs/html-and-css/) explains how the supported features behave, and [Limitations](/docs/limitations/) describes the gaps.
+Every standard CSS property, at-rule, selector and value type, and whether PdfPecker draws it. Of the 602 properties below, PdfPecker supports 433, supports 13 in part and leaves out 45. Another 111 are for scrolling, animation and interaction, which have no effect on a printed page, so PdfPecker ignores them on purpose. [HTML and CSS support](/docs/html-and-css/) explains how the supported features behave, and [Limitations](/docs/limitations/) describes the gaps.
 
 A declaration PdfPecker does not support is dropped like any unknown property: the rest of the rule still applies and the conversion does not fail. The property list is the standards-track properties in MDN's browser compatibility data, grouped by the specification that defines them, plus the paged media properties PdfPecker reads. Property names link to MDN.
 
@@ -24,7 +24,7 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 | [`content-visibility`](https://developer.mozilla.org/en-US/docs/Web/CSS/content-visibility) | ✕ No | Content is drawn even when set to hidden. |
 | [`continue`](https://developer.mozilla.org/en-US/docs/Web/CSS/continue) | ✓ Yes | auto and discard, which keeps a box to its first fragment. |
 | [`display`](https://developer.mozilla.org/en-US/docs/Web/CSS/display) | ✓ Yes | block, inline, inline-block, flow-root, flex, grid, list-item, contents, none, every table value, two-value forms and -webkit-box. |
-| [`frame-sizing`](https://developer.mozilla.org/en-US/docs/Web/CSS/frame-sizing) | ✕ No | Iframes are not loaded. |
+| [`frame-sizing`](https://developer.mozilla.org/en-US/docs/Web/CSS/frame-sizing) | ✕ No | An iframe's srcdoc is drawn at the iframe's size; frame-sizing is not read. |
 | [`height`](https://developer.mozilla.org/en-US/docs/Web/CSS/height) | ✓ Yes |  |
 | [`inline-size`](https://developer.mozilla.org/en-US/docs/Web/CSS/inline-size) | ✓ Yes |  |
 | [`line-clamp`](https://developer.mozilla.org/en-US/docs/Web/CSS/line-clamp) | ✓ Yes | Also -webkit-line-clamp with display: -webkit-box. |
@@ -39,7 +39,7 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 | [`margin-left`](https://developer.mozilla.org/en-US/docs/Web/CSS/margin-left) | ✓ Yes |  |
 | [`margin-right`](https://developer.mozilla.org/en-US/docs/Web/CSS/margin-right) | ✓ Yes |  |
 | [`margin-top`](https://developer.mozilla.org/en-US/docs/Web/CSS/margin-top) | ✓ Yes |  |
-| [`margin-trim`](https://developer.mozilla.org/en-US/docs/Web/CSS/margin-trim) | ✕ No |  |
+| [`margin-trim`](https://developer.mozilla.org/en-US/docs/Web/CSS/margin-trim) | ✓ Yes | block, block-start and block-end on block containers, as Chrome prints them. Chrome trims nothing in flex and grid containers or on the inline axis, and neither does PdfPecker. |
 | [`max-block-size`](https://developer.mozilla.org/en-US/docs/Web/CSS/max-block-size) | ✓ Yes |  |
 | [`max-height`](https://developer.mozilla.org/en-US/docs/Web/CSS/max-height) | ✓ Yes |  |
 | [`max-inline-size`](https://developer.mozilla.org/en-US/docs/Web/CSS/max-inline-size) | ✓ Yes |  |
@@ -196,8 +196,8 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 
 | Property | PdfPecker | Notes |
 | --- | --- | --- |
-| [`anchor-name`](https://developer.mozilla.org/en-US/docs/Web/CSS/anchor-name) | ✕ No | Anchor positioning is not supported. |
-| [`anchor-scope`](https://developer.mozilla.org/en-US/docs/Web/CSS/anchor-scope) | ✕ No | Anchor positioning is not supported. |
+| [`anchor-name`](https://developer.mozilla.org/en-US/docs/Web/CSS/anchor-name) | ✓ Yes | Blocks, flex and grid items, tables and cells, images, inline blocks and wrapped inline elements can be anchors. |
+| [`anchor-scope`](https://developer.mozilla.org/en-US/docs/Web/CSS/anchor-scope) | ✕ No | Not read. |
 | [`bottom`](https://developer.mozilla.org/en-US/docs/Web/CSS/bottom) | ✓ Yes |  |
 | [`clear`](https://developer.mozilla.org/en-US/docs/Web/CSS/clear) | ✓ Yes |  |
 | [`float`](https://developer.mozilla.org/en-US/docs/Web/CSS/float) | ✓ Yes | Also inline-start, inline-end and footnote. |
@@ -211,16 +211,16 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 | [`left`](https://developer.mozilla.org/en-US/docs/Web/CSS/left) | ✓ Yes |  |
 | [`overlay`](https://developer.mozilla.org/en-US/docs/Web/CSS/overlay) | – No effect | Only for dialogs and popovers in the top layer. |
 | [`position`](https://developer.mozilla.org/en-US/docs/Web/CSS/position) | ✓ Yes | fixed repeats on every page; sticky is drawn as relative, as in Chrome print. |
-| [`position-anchor`](https://developer.mozilla.org/en-US/docs/Web/CSS/position-anchor) | ✕ No | Anchor positioning is not supported. |
-| [`position-area`](https://developer.mozilla.org/en-US/docs/Web/CSS/position-area) | ✕ No | Anchor positioning is not supported. |
-| [`position-try`](https://developer.mozilla.org/en-US/docs/Web/CSS/position-try) | ✕ No | Anchor positioning is not supported. |
-| [`position-try-fallbacks`](https://developer.mozilla.org/en-US/docs/Web/CSS/position-try-fallbacks) | ✕ No | Anchor positioning is not supported. |
-| [`position-try-order`](https://developer.mozilla.org/en-US/docs/Web/CSS/position-try-order) | ✕ No | Anchor positioning is not supported. |
-| [`position-visibility`](https://developer.mozilla.org/en-US/docs/Web/CSS/position-visibility) | ✕ No | Anchor positioning is not supported. |
+| [`position-anchor`](https://developer.mozilla.org/en-US/docs/Web/CSS/position-anchor) | ✓ Yes |  |
+| [`position-area`](https://developer.mozilla.org/en-US/docs/Web/CSS/position-area) | ✓ Yes | One or two physical, logical or start/end keywords, with anchor-center. |
+| [`position-try`](https://developer.mozilla.org/en-US/docs/Web/CSS/position-try) | ✓ Yes | flip-block, flip-inline and position-area fallbacks; named @position-try rules are not applied. |
+| [`position-try-fallbacks`](https://developer.mozilla.org/en-US/docs/Web/CSS/position-try-fallbacks) | ✓ Yes | flip-block, flip-inline, both, and position-area options, tried in turn when the box overflows. |
+| [`position-try-order`](https://developer.mozilla.org/en-US/docs/Web/CSS/position-try-order) | ✕ No | Not read; fallbacks are tried in the order given. |
+| [`position-visibility`](https://developer.mozilla.org/en-US/docs/Web/CSS/position-visibility) | ✕ No | Not read. |
 | [`right`](https://developer.mozilla.org/en-US/docs/Web/CSS/right) | ✓ Yes |  |
 | [`shape-image-threshold`](https://developer.mozilla.org/en-US/docs/Web/CSS/shape-image-threshold) | ✓ Yes |  |
 | [`shape-margin`](https://developer.mozilla.org/en-US/docs/Web/CSS/shape-margin) | ✓ Yes |  |
-| [`shape-outside`](https://developer.mozilla.org/en-US/docs/Web/CSS/shape-outside) | ✓ Yes | Basic shapes, boxes and images; SVG images fall back to the margin box. |
+| [`shape-outside`](https://developer.mozilla.org/en-US/docs/Web/CSS/shape-outside) | ✓ Yes | Basic shapes, shape(), boxes and images; SVG images fall back to the margin box. |
 | [`top`](https://developer.mozilla.org/en-US/docs/Web/CSS/top) | ✓ Yes |  |
 | [`z-index`](https://developer.mozilla.org/en-US/docs/Web/CSS/z-index) | ✓ Yes |  |
 
@@ -229,7 +229,7 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 | Property | PdfPecker | Notes |
 | --- | --- | --- |
 | [`align-content`](https://developer.mozilla.org/en-US/docs/Web/CSS/align-content) | ✓ Yes |  |
-| [`align-items`](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items) | ✓ Yes |  |
+| [`align-items`](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items) | ✓ Yes | Also first baseline and last baseline; a multi-line item aligns by its first line, as in Chrome. |
 | [`align-self`](https://developer.mozilla.org/en-US/docs/Web/CSS/align-self) | ✓ Yes |  |
 | [`fit-tolerance`](https://developer.mozilla.org/en-US/docs/Web/CSS/fit-tolerance) | ✕ No |  |
 | [`flex`](https://developer.mozilla.org/en-US/docs/Web/CSS/flex) | ✓ Yes |  |
@@ -269,7 +269,7 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 | [`column-count`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-count) | ✓ Yes |  |
 | [`column-fill`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-fill) | ✓ Yes |  |
 | [`column-gap`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-gap) | ✓ Yes |  |
-| [`column-height`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-height) | ✕ No |  |
+| [`column-height`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-height) | ✓ Yes | Rows of columns down the page, as in Chrome 145 and later; a row never splits across pages. |
 | [`column-rule`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-rule) | ✓ Yes | Between the columns of multi-column, grid and flex containers. |
 | [`column-rule-break`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-rule-break) | ✓ Yes | Gap decorations in grid, flex and multi-column containers, as Chromium draws them. |
 | [`column-rule-color`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-rule-color) | ✓ Yes |  |
@@ -285,8 +285,8 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 | [`column-rule-style`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-rule-style) | ✓ Yes |  |
 | [`column-rule-visibility-items`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-rule-visibility-items) | ✓ Yes | Gap decorations in grid, flex and multi-column containers, as Chromium draws them. |
 | [`column-rule-width`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-rule-width) | ✓ Yes |  |
-| [`column-span`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-span) | ✓ Yes | all works on direct children of the multi-column box. |
-| [`column-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-wrap) | ✕ No |  |
+| [`column-span`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-span) | ✓ Yes | all, also inside blocks of the columns. |
+| [`column-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-wrap) | ✓ Yes |  |
 | [`columns`](https://developer.mozilla.org/en-US/docs/Web/CSS/columns) | ✓ Yes |  |
 | [`gap`](https://developer.mozilla.org/en-US/docs/Web/CSS/gap) | ✓ Yes |  |
 | [`row-gap`](https://developer.mozilla.org/en-US/docs/Web/CSS/row-gap) | ✓ Yes |  |
@@ -342,7 +342,7 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 | [`font-variant-alternates`](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-alternates) | ✓ Yes | historical-forms and the stylistic, styleset, character-variant, swash, ornaments and annotation names of @font-feature-values. |
 | [`font-variant-caps`](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-caps) | ✓ Yes | Small caps are synthesized when the font has no smcp feature, as in Chrome. |
 | [`font-variant-east-asian`](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-east-asian) | ✓ Yes |  |
-| [`font-variant-emoji`](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-emoji) | ✕ No |  |
+| [`font-variant-emoji`](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-emoji) | ✓ Yes | Also the variation selectors U+FE0E and U+FE0F after a character. |
 | [`font-variant-ligatures`](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-ligatures) | ✓ Yes | Contextual alternates (calt, clig, rclt) are on by default, as in Chrome. |
 | [`font-variant-numeric`](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric) | ✓ Yes |  |
 | [`font-variant-position`](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-position) | ✓ Yes |  |
@@ -356,7 +356,7 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 | --- | --- | --- |
 | [`alignment-baseline`](https://developer.mozilla.org/en-US/docs/Web/CSS/alignment-baseline) | ✓ Yes | In SVG text. |
 | [`baseline-shift`](https://developer.mozilla.org/en-US/docs/Web/CSS/baseline-shift) | ✕ No |  |
-| [`baseline-source`](https://developer.mozilla.org/en-US/docs/Web/CSS/baseline-source) | ✕ No |  |
+| [`baseline-source`](https://developer.mozilla.org/en-US/docs/Web/CSS/baseline-source) | ✓ Yes | first on inline blocks; flex items ignore it, as in Chrome. |
 | [`direction`](https://developer.mozilla.org/en-US/docs/Web/CSS/direction) | ✓ Yes |  |
 | [`dominant-baseline`](https://developer.mozilla.org/en-US/docs/Web/CSS/dominant-baseline) | ✓ Yes | In SVG text. |
 | [`glyph-orientation-vertical`](https://developer.mozilla.org/en-US/docs/Web/CSS/glyph-orientation-vertical) | ✕ No |  |
@@ -369,13 +369,13 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 | [`letter-spacing`](https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing) | ✓ Yes |  |
 | [`line-break`](https://developer.mozilla.org/en-US/docs/Web/CSS/line-break) | ✓ Yes |  |
 | [`line-height`](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height) | ✓ Yes |  |
-| [`math-depth`](https://developer.mozilla.org/en-US/docs/Web/CSS/math-depth) | ✕ No | MathML is not laid out. |
-| [`math-shift`](https://developer.mozilla.org/en-US/docs/Web/CSS/math-shift) | ✕ No | MathML is not laid out. |
-| [`math-style`](https://developer.mozilla.org/en-US/docs/Web/CSS/math-style) | ✕ No | MathML is not laid out. |
+| [`math-depth`](https://developer.mozilla.org/en-US/docs/Web/CSS/math-depth) | ✕ No | Not read; MathML formulas are laid out with MathML Core's own rules. |
+| [`math-shift`](https://developer.mozilla.org/en-US/docs/Web/CSS/math-shift) | ✕ No | Not read; MathML formulas are laid out with MathML Core's own rules. |
+| [`math-style`](https://developer.mozilla.org/en-US/docs/Web/CSS/math-style) | ✕ No | Not read; MathML formulas are laid out with MathML Core's own rules. |
 | [`overflow-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/overflow-wrap) | ✓ Yes |  |
-| [`ruby-align`](https://developer.mozilla.org/en-US/docs/Web/CSS/ruby-align) | ✕ No | Not read; ruby annotations are spread space-around, the default. |
+| [`ruby-align`](https://developer.mozilla.org/en-US/docs/Web/CSS/ruby-align) | ✓ Yes | start, center, space-between and space-around. |
 | [`ruby-overhang`](https://developer.mozilla.org/en-US/docs/Web/CSS/ruby-overhang) | ✕ No | Not read; an annotation wider than its base overhangs the text beside it, as in Chrome. |
-| [`ruby-position`](https://developer.mozilla.org/en-US/docs/Web/CSS/ruby-position) | ✕ No | Not read; annotations go over their base, the default. |
+| [`ruby-position`](https://developer.mozilla.org/en-US/docs/Web/CSS/ruby-position) | ✓ Yes | over and under; alternate and inter-character are drawn over, as in Chrome. |
 | [`tab-size`](https://developer.mozilla.org/en-US/docs/Web/CSS/tab-size) | ✓ Yes |  |
 | [`text-align`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-align) | ✓ Yes | Right-to-left and bidi lines justify at spaces only. |
 | [`text-align-last`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-align-last) | ✓ Yes |  |
@@ -435,7 +435,7 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 | [`backdrop-filter`](https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter) | ✓ Yes | The backdrop is a 144 dpi raster; up to 64 per document. Also -webkit-backdrop-filter. |
 | [`background-blend-mode`](https://developer.mozilla.org/en-US/docs/Web/CSS/background-blend-mode) | ✓ Yes |  |
 | [`clip`](https://developer.mozilla.org/en-US/docs/Web/CSS/clip) | ✓ Yes | rect() on absolutely and fixed positioned boxes. Deprecated; clip-path is the modern form. |
-| [`clip-path`](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path) | ✓ Yes | Basic shapes (also rect() and xywh()), reference boxes and url(#id). |
+| [`clip-path`](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path) | ✓ Yes | Basic shapes (also rect(), xywh() and shape()), reference boxes and url(#id). |
 | [`clip-rule`](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-rule) | ✓ Yes |  |
 | [`color`](https://developer.mozilla.org/en-US/docs/Web/CSS/color) | ✓ Yes | Every colour syntax; wide-gamut colours are mapped to sRGB. |
 | [`color-adjust`](https://developer.mozilla.org/en-US/docs/Web/CSS/color-adjust) | – No effect | Backgrounds always print, as with exact. |
@@ -449,12 +449,12 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 | [`isolation`](https://developer.mozilla.org/en-US/docs/Web/CSS/isolation) | ✓ Yes |  |
 | [`lighting-color`](https://developer.mozilla.org/en-US/docs/Web/CSS/lighting-color) | ✓ Yes |  |
 | [`mask`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask) | ✓ Yes | Soft masks on HTML and SVG; text stays text. Also -webkit-mask. |
-| [`mask-border`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-border) | ✕ No |  |
-| [`mask-border-outset`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-border-outset) | ✕ No |  |
-| [`mask-border-repeat`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-border-repeat) | ✕ No |  |
-| [`mask-border-slice`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-border-slice) | ✕ No |  |
-| [`mask-border-source`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-border-source) | ✕ No |  |
-| [`mask-border-width`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-border-width) | ✕ No |  |
+| [`mask-border`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-border) | ✓ Yes | Also as -webkit-mask-box-image. |
+| [`mask-border-outset`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-border-outset) | ✓ Yes |  |
+| [`mask-border-repeat`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-border-repeat) | ✓ Yes |  |
+| [`mask-border-slice`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-border-slice) | ✓ Yes |  |
+| [`mask-border-source`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-border-source) | ✓ Yes |  |
+| [`mask-border-width`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-border-width) | ✓ Yes |  |
 | [`mask-clip`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-clip) | ✓ Yes |  |
 | [`mask-composite`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-composite) | ✓ Yes |  |
 | [`mask-image`](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image) | ✓ Yes |  |
@@ -493,7 +493,7 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 
 | Property | PdfPecker | Notes |
 | --- | --- | --- |
-| [`content`](https://developer.mozilla.org/en-US/docs/Web/CSS/content) | ✓ Yes | Strings, attr(), counters, quotes, string(), target-counter(), target-text(), leader(), and url() and gradients as inline images. |
+| [`content`](https://developer.mozilla.org/en-US/docs/Web/CSS/content) | ✓ Yes | Strings, attr(), counters, quotes, string(), target-counter(), target-text(), leader(), url() and gradients as inline images, and alternative text after a slash for tagged PDFs. |
 | [`counter-increment`](https://developer.mozilla.org/en-US/docs/Web/CSS/counter-increment) | ✓ Yes |  |
 | [`counter-reset`](https://developer.mozilla.org/en-US/docs/Web/CSS/counter-reset) | ✓ Yes |  |
 | [`counter-set`](https://developer.mozilla.org/en-US/docs/Web/CSS/counter-set) | ✓ Yes |  |
@@ -634,7 +634,7 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 | [`caret-color`](https://developer.mozilla.org/en-US/docs/Web/CSS/caret-color) | – No effect |  |
 | [`caret-shape`](https://developer.mozilla.org/en-US/docs/Web/CSS/caret-shape) | – No effect |  |
 | [`cursor`](https://developer.mozilla.org/en-US/docs/Web/CSS/cursor) | – No effect |  |
-| [`field-sizing`](https://developer.mozilla.org/en-US/docs/Web/CSS/field-sizing) | ✕ No | Form fields keep their default size. |
+| [`field-sizing`](https://developer.mozilla.org/en-US/docs/Web/CSS/field-sizing) | ✓ Yes | content sizes text fields, textareas and drop-downs by their value, as in Chrome. |
 | [`ime-mode`](https://developer.mozilla.org/en-US/docs/Web/CSS/ime-mode) | – No effect |  |
 | [`interactivity`](https://developer.mozilla.org/en-US/docs/Web/CSS/interactivity) | – No effect |  |
 | [`interest-delay`](https://developer.mozilla.org/en-US/docs/Web/CSS/interest-delay) | – No effect |  |
@@ -734,8 +734,8 @@ A declaration PdfPecker does not support is dropped like any unknown property: t
 | [`@font-feature-values`](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-feature-values) | ✓ Yes | Names for font-variant-alternates, per family. |
 | [`@font-palette-values`](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-palette-values) | ✓ Yes | font-family, base-palette and override-colors. |
 | [`@custom-media`](https://developer.mozilla.org/en-US/docs/Web/CSS/@custom-media) | ✕ No |  |
-| [`@function`](https://developer.mozilla.org/en-US/docs/Web/CSS/@function) | ✕ No |  |
-| [`@position-try`](https://developer.mozilla.org/en-US/docs/Web/CSS/@position-try) | ✕ No | Anchor positioning is not supported. |
+| [`@function`](https://developer.mozilla.org/en-US/docs/Web/CSS/@function) | ✓ Yes | Custom functions with parameters, defaults and local variables, as in Chrome 139 and later. |
+| [`@position-try`](https://developer.mozilla.org/en-US/docs/Web/CSS/@position-try) | ✕ No | Named fallbacks are not applied; position-try-fallbacks takes flip-block, flip-inline and position-area. |
 | [`@keyframes`](https://developer.mozilla.org/en-US/docs/Web/CSS/@keyframes) | – No effect | No animations on paper. |
 | [`@starting-style`](https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style) | – No effect | Only used for transitions. |
 | [`@view-transition`](https://developer.mozilla.org/en-US/docs/Web/CSS/@view-transition) | – No effect |  |
@@ -815,7 +815,7 @@ A rule whose selector PdfPecker cannot parse is skipped as a whole, as browsers 
 | [pow(), sqrt(), hypot(), log(), exp()](https://developer.mozilla.org/en-US/docs/Web/CSS/pow) | ✓ Yes |  |
 | sibling-index(), sibling-count() | ✓ Yes |  |
 | if() with media(), supports() and style() | ✓ Yes |  |
-| calc-size(), progress(), random() | ✕ No |  |
+| calc-size(), progress(), random() | ½ Partly | calc-size() and progress(), and dividing by a unit, work as in Chrome; random() does not. |
 | [var() and custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/var) | ✓ Yes | Anywhere, in shorthands and inside math. |
 | [env()](https://developer.mozilla.org/en-US/docs/Web/CSS/env) | ✕ No |  |
 | [attr()](https://developer.mozilla.org/en-US/docs/Web/CSS/attr) | ✓ Yes | Typed attr() in any property, as in Chrome 133; never in url() or other resource functions. |
@@ -826,10 +826,10 @@ A rule whose selector PdfPecker cannot parse is skipped as a whole, as browsers 
 | [counter(), counters(), symbols()](https://developer.mozilla.org/en-US/docs/Web/CSS/counter) | ✓ Yes |  |
 | string(), content(), target-counter(), target-text(), leader() | ✓ Yes | Paged media functions. |
 | target-counters() | ✓ Yes | Every level of a nested counter at the linked element. |
-| [anchor(), anchor-size()](https://developer.mozilla.org/en-US/docs/Web/CSS/anchor) | ✕ No |  |
+| [anchor(), anchor-size()](https://developer.mozilla.org/en-US/docs/Web/CSS/anchor) | ✓ Yes | anchor() in insets and calc(), anchor-size() in sizes, insets and margins. |
 | [Basic shapes: inset(), circle(), ellipse(), polygon(), path()](https://developer.mozilla.org/en-US/docs/Web/CSS/basic-shape) | ✓ Yes | In clip-path and shape-outside. |
 | xywh(), rect(), superellipse() | ✓ Yes | rect() and xywh() in clip-path and shape-outside; superellipse() in corner-shape. |
-| shape(), ray() | ✕ No |  |
+| shape(), ray() | ½ Partly | shape() in clip-path and shape-outside; ray() is not supported. |
 | [repeat(), minmax(), fit-content()](https://developer.mozilla.org/en-US/docs/Web/CSS/repeat) | ✓ Yes | In grid tracks. |
 | [Transform functions: translate, scale, rotate, skew, matrix](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function) | ✓ Yes |  |
 | [3D transform functions and perspective()](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function) | ½ Partly | Flattened, because PDF is affine. |
