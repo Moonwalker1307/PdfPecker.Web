@@ -117,7 +117,22 @@ ImagePixels scan = ImageToPixels.ConvertFile("page.png", new ImageToPixelsOption
 Console.WriteLine($"{scan.Width} x {scan.Height}, {scan.Pixels.Length} bytes");
 ```
 
-## What the renderer supports {changed 1.25.0}
+## Fonts that are not embedded {new 1.26.0}
+
+A PDF can name a font without embedding it. The renderer then draws the text with built-in faces stretched to the
+document's widths, which cover Latin, Greek and Cyrillic. For the characters they lack, such as Chinese, Japanese and
+Korean, pass fonts in `ImageOptions.Fonts`: each such character is drawn with a face from the collection that has it,
+chosen by the weight and the serif or sans style the PDF's font asks for. The CJK package of
+[PdfPecker.Fonts](https://github.com/Moonwalker1307/PdfPecker.Fonts) works here as it does for HTML:
+
+```csharp
+var options = new ImageOptions { Fonts = new FontCollection().AddNotoSansCjk("ja") };
+byte[] png = PdfToImage.ConvertPage(pdfBytes, 0, options);
+```
+
+Nothing changes unless you pass fonts.
+
+## What the renderer supports {changed 1.26.0}
 
 
 - **Files**: cross-reference tables and streams, object streams, incremental updates, damaged files (rebuilt by
@@ -126,12 +141,16 @@ Console.WriteLine($"{scan.Width} x {scan.Height}, {scan.Pixels.Length} bytes");
   all blend modes, constant alpha, soft masks, transparency groups, axial, radial, function and mesh shadings
   (types 1 to 7), tiling patterns, form XObjects, optional content (layers) and annotation appearances.
   Comments that carry no appearance of their own (notes, highlights, underlines, strike-outs, squiggly lines, shapes,
-  lines with their arrowheads, ink and free text) are drawn from their properties, as viewers draw them.
-- **Text**: embedded TrueType, OpenType, CFF and Type 1 fonts, Type 3 fonts, CID fonts with CMaps, vertical text,
-  all text rendering modes. The 14 standard fonts and non-embedded fonts are drawn with built-in Liberation and
+  lines with their arrowheads, ink and free text) are drawn from their properties, as viewers draw them, and the
+  values of form fields with `/NeedAppearances` or without an appearance are shown, as in Chrome and Acrobat.
+- **Text**: embedded TrueType, OpenType, CFF and Type 1 fonts, Type 3 fonts, CID fonts with embedded CMaps and
+  Adobe's predefined CJK CMaps (such as `90ms-RKSJ-H`, `UniJIS-UCS2-H`, `GBK-EUC-H`, `ETen-B5-H`), vertical text, all
+  text rendering modes, and "tricky" TrueType fonts such as MingLiU and DFKai-SB drawn with their instructions. The 14 standard fonts and non-embedded fonts are drawn with built-in Liberation and
   DejaVu-derived faces stretched to the document's widths.
+- **Colour**: ICC profiles are applied, so CMYK press profiles (FOGRA39, GRACoL, SWOP) and RGB profiles such as
+  Adobe RGB show their colours; up to 16 profiles per document.
 - **Images**: every bit depth and colour space (Gray, RGB, CMYK, Lab, ICC-based, Indexed, Separation, DeviceN),
   baseline and progressive JPEG, JPEG 2000 (`JPXDecode`, including embedded alpha), JBIG2 (generic, text, symbol,
-  refinement and halftone regions, with `JBIG2Globals`), CCITT fax, stencil masks, colour-key masks and soft masks.
+  refinement and halftone regions, with `JBIG2Globals`), CCITT fax, stencil masks, colour-key masks and soft masks (with `/Matte` un-blended in the image's own colour space).
 
 For what the renderer does not support yet, see [Limitations](/docs/limitations/).

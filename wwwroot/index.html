@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HTML to PDF in C# and .NET without a browser · PdfPecker</title>
-<meta name="description" content="PdfPecker is a fast, free (MIT) C# library that converts HTML and Markdown to PDF in .NET 8, 9, 10 and 11. No browser, no native binaries, no third-party packages.">
+<meta name="description" content="PdfPecker is a fast, free (MIT) C# library that converts HTML and Markdown to PDF in .NET 10 and 11. No browser, no native binaries, no third-party packages.">
 <link rel="canonical" href="https://pdfpecker.net/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PdfPecker">
 <meta property="og:title" content="HTML to PDF in C# and .NET without a browser · PdfPecker">
-<meta property="og:description" content="PdfPecker is a fast, free (MIT) C# library that converts HTML and Markdown to PDF in .NET 8, 9, 10 and 11. No browser, no native binaries, no third-party packages.">
+<meta property="og:description" content="PdfPecker is a fast, free (MIT) C# library that converts HTML and Markdown to PDF in .NET 10 and 11. No browser, no native binaries, no third-party packages.">
 <meta property="og:url" content="https://pdfpecker.net/">
 <meta property="og:image" content="https://pdfpecker.net/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -36,7 +36,7 @@
       "url": "https://pdfpecker.net/",
       "codeRepository": "https://github.com/Moonwalker1307/PdfPecker",
       "programmingLanguage": "C#",
-      "runtimePlatform": ".NET 8, .NET 9, .NET 10, .NET 11",
+      "runtimePlatform": ".NET 10, .NET 11",
       "license": "https://opensource.org/licenses/MIT",
       "image": "https://pdfpecker.net/og-image.png"
     }
@@ -66,7 +66,7 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span>Open source · MIT ·</span> <span>C# and .NET 8, 9, 10 and 11</span></p>
+        <p class="eyebrow"><span>Open source · MIT ·</span> <span>C# and .NET 10 and 11</span></p>
         <h1>HTML to PDF in <em>under a millisecond</em>.</h1>
         <p class="lead">PdfPecker turns HTML and Markdown into PDFs, and PDFs into images, from plain .NET.
           No browser to start, no native binaries to ship, no third-party packages. Just one small DLL.</p>
@@ -109,8 +109,8 @@
           already do, with modern CSS, and get a PDF back as bytes, a stream or a file.
           <a href="/docs/html-to-pdf-csharp/">The C# guide</a> walks through invoices, headers and footers and ASP.NET Core.</p>
         <ul class="checks">
-          <li>Runs wherever .NET 8 or later runs: Windows, Linux, macOS, x64 and ARM64, containers and serverless</li>
-          <li>Pure managed code: a 6.3 MB DLL instead of a 600 MB browser</li>
+          <li>Runs wherever .NET 10 or later runs: Windows, Linux, macOS, x64 and ARM64, containers and serverless</li>
+          <li>Pure managed code: a 7.1 MB DLL instead of a 600 MB browser</li>
           <li>Never touches the network or your files unless you allow it</li>
           <li>Rather write C#? <a href="/docs/fluent-api/">PdfPecker.Fluent</a> builds PDFs in code, in the style of QuestPDF</li>
           <li>Test your PDFs: <a href="/docs/snapshot-testing/">PdfPecker.Testing</a> compares them with stored snapshots and marks changed pixels</li>
@@ -136,7 +136,7 @@ app.MapGet("/invoice", () =&gt;
       <p class="center sub">Built for invoices, payslips, reports, tickets and statements: the templates you control.</p>
       <div class="features">
         <article class="feature"><span class="icon" aria-hidden="true">🎨</span><h3>Modern CSS</h3>
-          <p>Flexbox, grid and multi-column layout, <code>var()</code> and <code>calc()</code>, gradients, shadows, corner shapes, transforms, filters and masks, container queries, <code>@scope</code>, <code>:has()</code>, nesting, typed <code>attr()</code> and <code>zoom</code>, laid out as Chrome lays them out. <a href="/docs/html-and-css/">All of it</a></p></article>
+          <p>Flexbox, grid and multi-column layout, <code>var()</code> and <code>calc()</code>, gradients, shadows, corner shapes, transforms, filters and masks, container queries, <code>@scope</code>, <code>:has()</code>, nesting, typed <code>attr()</code>, <code>zoom</code>, anchor positioning and MathML formulas, laid out as Chrome lays them out. <a href="/docs/html-and-css/">All of it</a></p></article>
         <article class="feature"><span class="icon" aria-hidden="true">📝</span><h3>Markdown or C# code</h3>
           <p>CommonMark 0.31 with GitHub tables, task lists, strikethrough and footnotes, plus definition lists and front matter. Or build documents in C# with <a href="/docs/fluent-api/">PdfPecker.Fluent</a>, in the style of QuestPDF, from <a href="/docs/razor/">Razor components</a>, or with the <a href="/docs/command-line/"><code>pdfpecker</code> command-line tool</a>.</p></article>
         <article class="feature"><span class="icon" aria-hidden="true">🔤</span><h3>Real fonts</h3>
@@ -187,7 +187,7 @@ app.MapGet("/invoice", () =&gt;
         <table class="compare">
           <thead><tr><th scope="col">Converter</th><th scope="col" class="wide">Engine</th><th scope="col" class="wide">To deploy</th><th scope="col" class="num"><span class="wide">Invoice, </span>1 page</th><th scope="col" class="num"><span class="wide">Report, </span>30 pages</th><th scope="col" class="num"><span class="wide">Peak memory</span><span class="narrow">Memory</span></th></tr></thead>
           <tbody>
-            <tr class="win"><th scope="row">PdfPecker</th><td class="wide">own, managed</td><td class="wide">6.3 MB DLL</td><td class="num">0.92 ms</td><td class="num">33 ms</td><td class="num">92 MB</td></tr>
+            <tr class="win"><th scope="row">PdfPecker</th><td class="wide">own, managed</td><td class="wide">7.1 MB DLL</td><td class="num">0.92 ms</td><td class="num">33 ms</td><td class="num">92 MB</td></tr>
             <tr><th scope="row">HtmlRenderer.<wbr>PdfSharp</th><td class="wide">own, managed (CSS 2)</td><td class="wide">5.0 MB of DLLs</td><td class="num">4.9 ms</td><td class="num">360 ms</td><td class="num">255 MB</td></tr>
             <tr><th scope="row">wkhtmltopdf</th><td class="wide">Qt WebKit, native</td><td class="wide">about 90 MB</td><td class="num">282 ms</td><td class="num">600 ms</td><td class="num">165 MB</td></tr>
             <tr><th scope="row">Puppeteer<wbr>Sharp</th><td class="wide">Chromium</td><td class="wide">about 600 MB</td><td class="num">106 ms</td><td class="num">496 ms</td><td class="num">813 MB</td></tr>

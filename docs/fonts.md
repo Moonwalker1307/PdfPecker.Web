@@ -82,14 +82,16 @@ ornament and annotation alternates that an `@font-feature-values` rule names for
 h1 { font-family: Inter; font-variant-alternates: styleset(open-digits) character-variant(alt-a); }
 ```
 
-## Colour fonts {changed 1.25.0}
+## Colour fonts {changed 1.26.0}
 
 Text in a COLR colour font, version 0 or 1, such as Noto Color Emoji or Nabla, prints in colour the way Chrome prints
 it: layers, gradients (also sweep gradients), blend and composite modes, clip boxes and variable colour fonts at the
 font's instance, with the palette's colours and the text colour where the font asks for it. The text stays text, so it
 can be selected, searched and copied, and colour fonts pass every PDF/A and PDF/UA profile. Emoji sequences join as in
 Chrome: skin tones, flags, zero width joiner sequences and subdivision flags. When `unicode-range` splits a font into
-parts, as Google Fonts serves Noto Color Emoji, each emoji is drawn with the part that has all of it.
+parts, as Google Fonts serves Noto Color Emoji, each emoji is drawn with the part that has all of it. Characters with
+both a text and an emoji form, such as ❤, ✈ and ©, take the form `font-variant-emoji` (`emoji`, `text` or `unicode`)
+or a variation selector after them (U+FE0F for emoji, U+FE0E for text) asks for, as in Chrome.
 
 ```csharp
 var options = new PdfOptions();
